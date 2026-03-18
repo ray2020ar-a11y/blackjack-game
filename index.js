@@ -24,7 +24,7 @@ function updateScrore() {
   if (hasBlackJack === true) {
     player.chips += 10;
   } else {
-    player.chips -= 5;
+    player.chips -= 55;
   }
   return player.chips;
 }
@@ -46,16 +46,21 @@ function getRandomCard() {
 }
 // Create a function for new game that resets all the variables and starts a new game
 function resetGame() {
-  isReset = true;
-  isGameStarted = false;
-  hasBlackJack = false;
-  isAlive = false;
-  cards = [];
-  sum = 0;
-  message = "start a new game!";
-  messageEl.textContent = message;
-  sumEl.textContent = "Sum: ";
-  cardsEl.textContent = "Cards: ";
+  if (player.chips > 0) {
+    isReset = true;
+    isGameStarted = false;
+    hasBlackJack = false;
+    isAlive = false;
+    cards = [];
+    sum = 0;
+    message = "start a new game!";
+    messageEl.textContent = message;
+    sumEl.textContent = "Sum: ";
+    cardsEl.textContent = "Cards: ";
+  } else {
+    needToBuyChips = "You need to buy more chips to play!";
+    instraction.textContent = needToBuyChips;
+  }
 }
 
 function startGame() {
