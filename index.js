@@ -7,13 +7,28 @@ let messageEl = document.getElementById("message-el");
 let sumEl = document.getElementById("sum-el");
 let cardsEl = document.getElementById("cards-el");
 let startNewGameBtn = document.getElementById("start-new-game-btn");
+let playerEl = document.getElementById("player-el");
+let instraction = document.getElementById("instraction-el");
 let isGameStarted = false;
+
 //let isReset = false;
 let player = {
   name: "ray",
   chips: 145,
 };
-let playerEl = document.getElementById("player-el");
+
+instraction.textContent =
+  "Welcome to the Blackjack Game! Click on 'START GAME' to begin playing. You will be dealt two cards and the sum of those cards will be displayed. If the sum is less than 21, you can choose to draw a new card by clicking on 'NEW CARD'. If the sum is 21, you win! If the sum exceeds 21, you lose. You can reset the game at any time by clicking on 'RESET GAME'. Good luck!";
+
+function updateScrore() {
+  if (hasBlackJack === true) {
+    player.chips += 10;
+  } else {
+    player.chips -= 5;
+  }
+  return player.chips;
+}
+
 playerEl.textContent = player.name + ": $" + player.chips;
 
 function getRandomCard() {
@@ -44,7 +59,7 @@ function resetGame() {
 }
 
 function startGame() {
-  if (isGameStarted === false) {
+  if (isGameStarted === false && player.chips > 0) {
     isGameStarted = true;
     isAlive = true;
     // Generate two random numbes
@@ -71,9 +86,11 @@ function renderGame() {
   } else if (sum === 21) {
     message = "You've got Blackjack!";
     hasBlackJack = true;
+    playerEl.textContent = player.name + ": $" + updateScrore();
   } else {
     message = "You're out of the game!";
     isAlive = false;
+    playerEl.textContent = player.name + ": $" + updateScrore();
   }
   messageEl.textContent = message;
 }
